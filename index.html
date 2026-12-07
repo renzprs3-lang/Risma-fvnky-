@@ -1,159 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090d"><title>RISMA NEX ABI TERMAKER</title><style>
+:root{--r:#ff2438;--m:#a4a4b2;--l:#30303b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3b1019,#09090d 42%);color:#f5f5f7;font:15px system-ui;padding:16px 13px 32px}.wrap{max-width:900px;margin:auto}.brand{text-align:center;padding:18px 8px}.mark{width:76px;height:76px;margin:auto auto 10px;border:2px solid var(--r);border-radius:22px;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 0 24px #ff243855}h1{font-size:clamp(22px,5vw,34px);line-height:1.05;margin:8px 0;letter-spacing:1px}.brand p{color:var(--m);font-size:12px;letter-spacing:3px}.panel{background:linear-gradient(145deg,#1a1a23,#101016);border:1px solid var(--l);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 12px 30px #0005}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:11px;color:#ff8b96;letter-spacing:2px;font-weight:800}.sub,label{color:var(--m);font-size:12px}.btn{border:1px solid #5a2630;background:#251219;color:white;border-radius:12px;padding:11px 14px;font-weight:700}.primary{background:var(--r);border-color:var(--r)}.controls{display:flex;gap:8px;margin-top:12px}.track{font-size:17px;font-weight:750;overflow-wrap:anywhere;margin:12px 0 4px}.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.disc{width:100px;height:100px;border-radius:50%;margin:14px auto;background:repeating-radial-gradient(circle,#111 0 5px,#30303b 6px 8px);border:5px solid #444;display:grid;place-items:center;box-shadow:0 0 20px #ff243833}.disc span{width:28px;height:28px;border-radius:50%;background:var(--r)}.playing{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}label{display:block;margin:10px 0 4px}input[type=range]{width:100%;accent-color:var(--r)}.mix{display:grid;grid-template-columns:1fr 1fr;gap:14px}.playlist{display:flex;flex-direction:column;gap:7px;margin-top:12px}.song{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--l);border-radius:12px;background:#101017}.song .name{flex:1;min-width:0;overflow-wrap:anywhere}.song small{display:block;color:var(--m)}.song button{padding:7px 10px}.empty{text-align:center;color:var(--m);padding:20px 8px;border:1px dashed var(--l);border-radius:12px}.file{display:none}.foot{text-align:center;color:#777;font-size:11px;margin:22px 0}@media(max-width:520px){.decks{grid-template-columns:1fr}.panel{padding:13px}}
+</style></head><body><main class="wrap"><header class="brand"><div class="mark">RN</div><h1>RISMA NEX ABI<br>TERMAKER</h1><p>DJ MUSIC STUDIO</p></header>
+<section class="panel"><div class="top"><b class="tag">MUSIC LIBRARY</b><span class="sub" id="count">0 TRACK</span></div><p class="sub">Pilih file audio dari perangkat untuk playlist lokal.</p><input class="file" id="files" type="file" accept="audio/*" multiple><button class="btn primary" id="add">＋ TAMBAH LAGU</button><div class="playlist" id="playlist"><div class="empty">Belum ada lagu. Tambahkan file audio.</div></div></section>
+<section class="panel"><div class="top"><b class="tag">DUAL DECK PLAYER</b><span class="sub">Tekan Play untuk mulai</span></div><div class="decks"><div><b>DECK A</b><div class="disc" id="discA"><span></span></div><div class="track" id="titleA">Belum ada lagu</div><div class="sub" id="stateA">Siap diputar</div><div class="controls"><button class="btn primary" id="playA">▶ PLAY</button><button class="btn" id="stopA">■ STOP</button></div><label>Volume A</label><input id="volA" type="range" min="0" max="1" step=".01" value=".85"><label>Low / Bass</label><input id="lowA" type="range" min="-12" max="12" value="0"><label>Mid</label><input id="midA" type="range" min="-12" max="12" value="0"><label>High</label><input id="highA" type="range" min="-12" max="12" value="0"></div>
+<div><b>DECK B</b><div class="disc" id="discB"><span></span></div><div class="track" id="titleB">Belum ada lagu</div><div class="sub" id="stateB">Siap diputar</div><div class="controls"><button class="btn primary" id="playB">▶ PLAY</button><button class="btn" id="stopB">■ STOP</button></div><label>Volume B</label><input id="volB" type="range" min="0" max="1" step=".01" value=".85"><label>Low / Bass</label><input id="lowB" type="range" min="-12" max="12" value="0"><label>Mid</label><input id="midB" type="range" min="-12" max="12" value="0"><label>High</label><input id="highB" type="range" min="-12" max="12" value="0"></div></div></section>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZKA RMX DJ PRO</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;padding:16px;
-  font-family:Arial,sans-serif;
-  color:white;
-  background:linear-gradient(135deg,#090016,#16002d,#001b30);
-}
-header{text-align:center;padding:20px 0}
-h1{color:#00eaff;text-shadow:0 0 15px #00eaff}
-h2{color:#ff36d7}
-.deck{
-  background:#17132b;
-  border:1px solid #00eaff;
-  border-radius:15px;
-  padding:18px;
-  margin:15px 0;
-  box-shadow:0 0 12px #00eaff55;
-}
-button{
-  background:#00cce8;color:#001018;
-  border:0;border-radius:8px;
-  padding:11px 14px;margin:5px;
-  font-weight:bold;
-}
-button:active{background:#ff36d7}
-.song{
-  background:#29203e;padding:12px;
-  margin:9px 0;border-radius:9px;
-}
-.song button{float:right}
-audio{width:100%;margin:8px 0}
-input[type=range]{width:100%;accent-color:#00eaff}
-small{color:#aaa}
+.studio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stepgrid{display:grid;grid-template-columns:76px repeat(16,minmax(20px,1fr));gap:4px;align-items:center;overflow-x:auto}.stepgrid .lane{font-size:11px;color:#ddd;font-weight:800}.step{height:27px;min-width:20px;border:1px solid #393943;border-radius:6px;background:#171720;color:#888;padding:0}.step.on{background:#ff2438;border-color:#ff6471;box-shadow:0 0 9px #ff243855;color:white}.step.playhead{outline:2px solid #fff;outline-offset:1px}.piano{display:grid;grid-template-columns:58px repeat(16,minmax(20px,1fr));gap:3px;overflow-x:auto}.piano .note{font-size:10px;color:#ddd;display:flex;align-items:center}.note-step{height:24px;min-width:20px;background:#181820;border:1px solid #34343d;border-radius:4px;padding:0}.note-step.on{background:#d71930;border-color:#ff6572}.hint{font-size:11px;color:#999;line-height:1.5}.bpm{width:72px;background:#111;color:white;border:1px solid #484852;border-radius:8px;padding:8px}.mixer-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane-mix{background:#111119;border:1px solid #34343d;border-radius:12px;padding:10px}.lane-mix b{font-size:12px}.fxrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.select{width:100%;background:#111119;color:#fff;border:1px solid #484852;border-radius:8px;padding:9px}
 </style>
-</head>
-<body>
-
-<header>
-<h1>🎧 AZKA RMX DJ PRO</h1>
-<p>WELCOME TO MY DJ MUSIC PLAYER</p>
-</header>
-
-<div class="deck">
-<h2>🎵 DECK A</h2>
-<p id="titleA">Belum ada lagu</p>
-<audio id="audioA" controls></audio>
-<button onclick="playA()">PLAY A</button>
-<button onclick="pauseA()">PAUSE A</button>
-</div>
-
-<div class="deck">
-<h2>🎵 DECK B</h2>
-<p id="titleB">Belum ada lagu</p>
-<audio id="audioB" controls></audio>
-<button onclick="playB()">PLAY B</button>
-<button onclick="pauseB()">PAUSE B</button>
-</div>
-
-<div class="deck">
-<h2>🎚️ CROSSFADER</h2>
-<input type="range" min="0" max="100" value="50"
-oninput="mix(this.value)">
-<p><small>DECK A ← GESER → DECK B</small></p>
-</div>
-
-<div class="deck">
-<h2>🎼 MUSIC LIBRARY</h2>
-<div id="library"></div>
-</div>
-
-<footer style="text-align:center;padding:20px">
-<small>AZKA RMX DJ PRO © 2026</small>
-</footer>
-
+<section class="panel"><div class="studio-head"><div><b class="tag">STEP SEQUENCER</b><div class="sub">Buat beat 16 langkah • pola lokal</div></div><div class="transport"><label style="margin:0">BPM <input class="bpm" id="bpm" type="number" min="60" max="180" value="120"></label><button class="btn primary" id="seqPlay">▶ PLAY</button><button class="btn" id="seqStop">■ STOP</button></div></div><div class="hint" style="margin:12px 0">Ketuk kotak untuk mengaktifkan suara drum pada langkah tersebut.</div><div id="drumGrid" class="stepgrid"></div></section>
+<section class="panel"><div class="top"><b class="tag">PIANO ROLL • MELODY</b><span class="sub">C major • 1 bar</span></div><p class="hint">Pilih nada pada kotak untuk membuat melodi sederhana. Nada akan dimainkan bersama pola drum.</p><div id="pianoGrid" class="piano"></div></section>
+<section class="panel"><div class="top"><b class="tag">INSTRUMENT & TRACK MIXER</b><span class="sub">Kontrol level tiap bagian</span></div><div class="mixer-lanes"><div class="lane-mix"><b>🥁 DRUM BUS</b><label>Kick</label><input id="mixKick" type="range" min="0" max="1" step=".01" value=".9"><label>Snare</label><input id="mixSnare" type="range" min="0" max="1" step=".01" value=".8"></div><div class="lane-mix"><b>🎹 PERCUSSION BUS</b><label>Clap</label><input id="mixClap" type="range" min="0" max="1" step=".01" value=".75"><label>Hi-hat</label><input id="mixHat" type="range" min="0" max="1" step=".01" value=".65"></div></div><div class="lane-mix" style="margin-top:12px"><b>🎼 MELODY INSTRUMENT</b><label>Sound type</label><select class="select" id="synthType"><option value="triangle">Soft Keys — Triangle</option><option value="sine">Pure Sine</option><option value="square">Chiptune — Square</option><option value="sawtooth">Lead — Sawtooth</option></select><label>Melody volume</label><input id="mixMelody" type="range" min="0" max="1" step=".01" value=".75"></div><div class="fxrow" style="margin-top:12px"><div><label>Delay amount</label><input id="fxDelay" type="range" min="0" max=".65" step=".01" value="0"></div><div><label>Reverb amount</label><input id="fxReverb" type="range" min="0" max=".65" step=".01" value="0"></div></div><p class="hint">Efek delay dan reverb diterapkan pada instrumen sequencer. Mulai dari level rendah agar suara tidak terlalu penuh.</p></section>
+<section class="panel"><b class="tag">DJ MIXER</b><div class="mix"><div><label>Crossfader — A ↔ B</label><input id="cross" type="range" min="0" max="1" step=".01" value=".5"><div class="sub">Geser kiri untuk A, kanan untuk B</div></div><div><label>Master Volume</label><input id="master" type="range" min="0" max="1" step=".01" value=".9"></div></div></section>
+<style>
+.padgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pad{min-height:66px;background:linear-gradient(145deg,#39121b,#171018);border:1px solid #a52b3b;border-radius:12px;color:#fff;font-weight:800;box-shadow:inset 0 0 18px #ff243822}.pad:active{background:#ff2438;transform:scale(.97)}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(32px,1fr));gap:4px}.key{height:90px;border-radius:0 0 8px 8px;border:1px solid #aaa;background:linear-gradient(#fff,#ddd);color:#171717;font-size:11px;font-weight:800}.key.black{background:linear-gradient(#333,#080808);color:#fff;height:60px;border-color:#555}.key:active{background:#ff6572;color:#111}.arrange{display:grid;grid-template-columns:78px repeat(8,minmax(24px,1fr));gap:4px;overflow-x:auto;align-items:center}.arrange button{height:32px;border:1px solid #454550;background:#171720;border-radius:5px;color:#aaa}.arrange button.on{background:#bd172d;color:#fff;border-color:#ff6572}.arrange b{font-size:11px}
+</style>
+<section class="panel"><div class="top"><b class="tag">MULTI-TRACK ARRANGEMENT</b><span class="sub">8 bagian • 8 blok</span></div><p class="hint">Susun bagian musik dengan mengaktifkan blok. Baris track dapat diaktifkan atau dimatikan saat playback.</p><div id="arrangement" class="arrange"></div></section>
+<section class="panel"><div class="top"><b class="tag">DRUM PERFORMANCE PADS</b><span class="sub">Ketuk untuk memainkan suara</span></div><div class="padgrid" id="drumPads"><button class="pad" data-drum="0">KICK</button><button class="pad" data-drum="1">SNARE</button><button class="pad" data-drum="2">CLAP</button><button class="pad" data-drum="3">HI-HAT</button></div></section>
+<section class="panel"><div class="top"><b class="tag">VIRTUAL KEYBOARD</b><span class="sub">C4 – C5</span></div><p class="hint">Ketuk tuts untuk memainkan nada. Pilih jenis suara pada bagian Instrument.</p><div class="keys" id="keyboard"></div></section>
+<section class="panel"><div class="top"><b class="tag">PROJECT & RECORDING</b><span class="sub" id="recordState">Siap</span></div><p class="hint">Simpan pola beat dan melodi sebagai proyek, atau rekam output audio sequencer menjadi file WebM.</p><div class="controls" style="flex-wrap:wrap"><button class="btn primary" id="saveProject">↓ SIMPAN PROYEK</button><button class="btn" id="loadProject">↑ BUKA PROYEK</button><button class="btn" id="clearPattern">BERSIHKAN POLA</button><button class="btn primary" id="recordStart">● REKAM</button><button class="btn" id="recordStop" disabled>■ SELESAI</button></div><input class="file" id="projectFile" type="file" accept="application/json,.json"></section><div class="foot">RISMA NEX ABI TERMAKER • STUDIO V5 • PROTOTIPE LOKAL</div></main>
 <script>
-const SONGS = [
-{
-name:"Onty Azka Rmx nex",
-url:"https://fvrslvvzfuygkswvzmou.supabase.co/storage/v1/object/public/Azka%20music/Onty%20Azka%20Rmx%20nex%20.mp3"
-},
-{
-name:"Risma Fvnky Cantik Dari RT 5",
-url:"https://fvrslvvzfuygkswvzmou.supabase.co/storage/v1/object/public/Azka%20music/Risma%20Fvnky%20Cantik%20Dari%20RT%205%20-%20Risma%20Fvnky.mp3"
-},
-{
-name:"SA CINTA KO RISMA",
-url:"https://fvrslvvzfuygkswvzmou.supabase.co/storage/v1/object/public/Azka%20music/SA%20CINTA%20KO%20RISMA%20-%20SAD%20SLOW%20-%20AZKA%20RMX%20FT.%20RISMA%20RMX.mp3"
-},
-{
-name:"KITA CINTA PA NGANA",
-url:"https://fvrslvvzfuygkswvzmou.supabase.co/storage/v1/object/public/Azka%20music/KITA%20CINTA%20PA%20NGANA%20-%20AZKA%20RMX%20FT%20RISMA%20RMX.mp3"
-},
-{
-name:"JANGAN SE TINGGAL KITA RISMA",
-url:"https://fvrslvvzfuygkswvzmou.supabase.co/storage/v1/object/public/Azka%20music/JANGAN%20SE%20TINGGAL%20KITA%20RISMA%20-%20AZKA%20RMX%20FT.%20RISMA%20RMX%20(1).mp3"
+const $=id=>document.getElementById(id);let tracks=[];const decks={};let ctx=null,master=null,recordDest=null,recorder=null,recordChunks=[],drumBus=[],melodyBus=null,delayNode=null,delayWet=null,reverbNode=null,reverbWet=null;
+function setup(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);recordDest=ctx.createMediaStreamDestination();master.connect(recordDest);drumBus=[0,1,2,3].map(()=>{let g=ctx.createGain();g.connect(master);return g});melodyBus=ctx.createGain();melodyBus.connect(master);delayNode=ctx.createDelay(1.2);let fb=ctx.createGain();fb.gain.value=.24;delayNode.connect(fb);fb.connect(delayNode);delayWet=ctx.createGain();delayNode.connect(delayWet);delayWet.connect(master);reverbNode=ctx.createConvolver();let ir=ctx.createBuffer(2,ctx.sampleRate*1.3,ctx.sampleRate);for(let c=0;c<2;c++){let d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.8)}reverbNode.buffer=ir;reverbWet=ctx.createGain();reverbNode.connect(reverbWet);reverbWet.connect(master);['A','B'].forEach(k=>{let el=new Audio(),src=ctx.createMediaElementSource(el),low=ctx.createBiquadFilter(),mid=ctx.createBiquadFilter(),high=ctx.createBiquadFilter(),gain=ctx.createGain();low.type='lowshelf';low.frequency.value=180;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;high.type='highshelf';high.frequency.value=5000;src.connect(low);low.connect(mid);mid.connect(high);high.connect(gain);gain.connect(master);decks[k]={el,gain,low,mid,high,index:-1};el.addEventListener('ended',()=>{$('state'+k).textContent='Selesai';$('disc'+k).classList.remove('playing')})});updateMixer()}
+function updateMixer(){if(!ctx)return;let x=+$('cross').value;decks.A.gain.gain.value=+$('volA').value*Math.cos(x*Math.PI/2);decks.B.gain.gain.value=+$('volB').value*Math.sin(x*Math.PI/2);master.gain.value=+$('master').value; if(drumBus.length){['mixKick','mixSnare','mixClap','mixHat'].forEach((id,i)=>drumBus[i].gain.value=+$ (id).value);melodyBus.gain.value=+$('mixMelody').value;delayWet.gain.value=+$('fxDelay').value;reverbWet.gain.value=+$('fxReverb').value;delayNode.delayTime.value=.18}}
+function load(k,i){setup();if(i<0||i>=tracks.length)return;let d=decks[k];d.el.pause();d.el.src=tracks[i].url;d.el.load();d.index=i;$('title'+k).textContent=tracks[i].name;$('state'+k).textContent='Siap diputar';$('disc'+k).classList.remove('playing')}
+async function play(k){setup();if(ctx.state==='suspended')await ctx.resume();let d=decks[k];if(d.index<0&&tracks.length)load(k,0);if(d.index<0){$('state'+k).textContent='Tambahkan lagu dahulu';return}try{await d.el.play();$('state'+k).textContent='Sedang diputar';$('disc'+k).classList.add('playing')}catch(e){$('state'+k).textContent='Tidak dapat memutar file'}}function stop(k){if(!decks[k])return;decks[k].el.pause();decks[k].el.currentTime=0;$('state'+k).textContent='Dihentikan';$('disc'+k).classList.remove('playing')}
+function render(){$('count').textContent=tracks.length+' TRACK';let p=$('playlist');p.innerHTML='';if(!tracks.length){p.innerHTML='<div class="empty">Belum ada lagu. Tambahkan file audio.</div>';return}tracks.forEach((t,i)=>{let row=document.createElement('div');row.className='song';let n=document.createElement('div');n.className='name';n.textContent=t.name;let sm=document.createElement('small');sm.textContent=(t.file.size/1048576).toFixed(1)+' MB';n.append(sm);row.append(n);for(let k of ['A','B']){let b=document.createElement('button');b.className='btn';b.textContent=k;b.onclick=()=>load(k,i);row.append(b)}p.append(row)})}
+$('add').onclick=()=>$('files').click();$('files').onchange=e=>{for(let f of e.target.files)tracks.push({name:f.name.replace(/\.[^.]+$/,''),file:f,url:URL.createObjectURL(f)});render();e.target.value=''};['A','B'].forEach(k=>{$('play'+k).onclick=()=>play(k);$('stop'+k).onclick=()=>stop(k);['vol','low','mid','high'].forEach(t=>$(t+k).addEventListener('input',()=>{if(!ctx)return;if(t==='vol')updateMixer();else decks[k][t].gain.value=+$(t+k).value}))});['cross','master'].forEach(id=>$(id).addEventListener('input',updateMixer));
+
+// Local step sequencer and simple piano-roll prototype
+const drumNames=['KICK','SNARE','CLAP','HI-HAT'];
+const drumPattern=drumNames.map(()=>Array(16).fill(false));
+const noteNames=['C5','B4','A4','G4','F4','E4','D4','C4'];
+const noteFreq=[523.25,493.88,440,392,349.23,329.63,293.66,261.63];
+const notePattern=noteNames.map(()=>Array(16).fill(false));
+let seqTimer=null,seqStep=0;
+function buildGrid(){
+ const dg=$('drumGrid'); dg.innerHTML='';
+ drumNames.forEach((name,r)=>{let lab=document.createElement('div');lab.className='lane';lab.textContent=name;dg.append(lab);for(let c=0;c<16;c++){let b=document.createElement('button');b.className='step';b.setAttribute('aria-label',name+' step '+(c+1));b.onclick=()=>{drumPattern[r][c]=!drumPattern[r][c];b.classList.toggle('on',drumPattern[r][c])};dg.append(b)}});
+ const pg=$('pianoGrid');pg.innerHTML='';
+ noteNames.forEach((name,r)=>{let lab=document.createElement('div');lab.className='note';lab.textContent=name;pg.append(lab);for(let c=0;c<16;c++){let b=document.createElement('button');b.className='note-step';b.setAttribute('aria-label',name+' step '+(c+1));b.onclick=()=>{notePattern[r][c]=!notePattern[r][c];b.classList.toggle('on',notePattern[r][c])};pg.append(b)}});
 }
-];
+function synthDrum(type){setup();let t=ctx.currentTime;let osc=ctx.createOscillator(),gain=ctx.createGain();gain.connect(drumBus[type]);if(type===0){osc.type='sine';osc.frequency.setValueAtTime(140,t);osc.frequency.exponentialRampToValueAtTime(42,t+.13);gain.gain.setValueAtTime(.8,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain);osc.start(t);osc.stop(t+.19)}else{let dur=type===3?.055:.12;let buffer=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;let src=ctx.createBufferSource(),filter=ctx.createBiquadFilter();src.buffer=buffer;filter.type='highpass';filter.frequency.value=type===3?7000:1300;src.connect(filter);filter.connect(gain);gain.gain.setValueAtTime(type===3?.16:.3,t);gain.gain.exponentialRampToValueAtTime(.001,t+dur);src.start(t)} }
+function synthNote(freq){setup();let o=ctx.createOscillator(),g=ctx.createGain();o.type=$('synthType').value;o.frequency.value=freq;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.18,ctx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.22);o.connect(g);g.connect(melodyBus);g.connect(delayNode);g.connect(reverbNode);o.start();o.stop(ctx.currentTime+.23)}
+function tick(){let bpm=Math.max(60,Math.min(180,Number($('bpm').value)||120));document.querySelectorAll('.step,.note-step').forEach(x=>x.classList.remove('playhead'));for(let r=0;r<4;r++){let idx=r*16+seqStep;let el=$('drumGrid').children[idx+1];if(el)el.classList.add('playhead');if(drumPattern[r][seqStep])synthDrum(r)}for(let r=0;r<8;r++){let idx=r*16+seqStep;let el=$('pianoGrid').children[idx+1];if(el)el.classList.add('playhead');if(notePattern[r][seqStep])synthNote(noteFreq[r])}seqStep=(seqStep+1)%16}
+$('seqPlay').onclick=async()=>{setup();if(ctx.state==='suspended')await ctx.resume();if(seqTimer)clearInterval(seqTimer);seqStep=0;tick();let bpm=Math.max(60,Math.min(180,Number($('bpm').value)||120));seqTimer=setInterval(tick,60000/bpm/4)};
+$('seqStop').onclick=()=>{if(seqTimer)clearInterval(seqTimer);seqTimer=null;document.querySelectorAll('.step,.note-step').forEach(x=>x.classList.remove('playhead'))};
+buildGrid();
+['mixKick','mixSnare','mixClap','mixHat','mixMelody','fxDelay','fxReverb'].forEach(id=>$(id).addEventListener('input',()=>{if(ctx)updateMixer()}));
 
-const audioA=document.getElementById("audioA");
-const audioB=document.getElementById("audioB");
-const titleA=document.getElementById("titleA");
-const titleB=document.getElementById("titleB");
-const library=document.getElementById("library");
 
-function loadA(song){
-  audioA.src=song.url;
-  titleA.textContent=song.name;
-  audioA.load();
-}
-function loadB(song){
-  audioB.src=song.url;
-  titleB.textContent=song.name;
-  audioB.load();
-}
-function playA(){audioA.play()}
-function pauseA(){audioA.pause()}
-function playB(){audioB.play()}
-function pauseB(){audioB.pause()}
+// V5 arrangement, performance pads, and playable keyboard
+const arrangementNames=['DRUMS','BASS','CHORDS','LEAD'];
+const arrangement=arrangementNames.map(()=>Array(8).fill(false));
+function buildArrangement(){const root=$('arrangement');root.innerHTML='';arrangementNames.forEach((name,r)=>{const label=document.createElement('b');label.textContent=name;root.append(label);for(let c=0;c<8;c++){const b=document.createElement('button');b.textContent='B'+(c+1);b.classList.toggle('on',arrangement[r][c]);b.onclick=()=>{arrangement[r][c]=!arrangement[r][c];b.classList.toggle('on',arrangement[r][c])};root.append(b)}})}
+buildArrangement();
+document.querySelectorAll('[data-drum]').forEach(b=>b.addEventListener('click',async()=>{setup();if(ctx.state==='suspended')await ctx.resume();synthDrum(Number(b.dataset.drum))}));
+const keyNotes=[['C4',261.63],['D4',293.66],['E4',329.63],['F4',349.23],['G4',392],['A4',440],['B4',493.88],['C5',523.25]];
+keyNotes.forEach(([name,f],i)=>{const b=document.createElement('button');b.className='key';b.textContent=name;b.addEventListener('pointerdown',async()=>{setup();if(ctx.state==='suspended')await ctx.resume();synthNote(f)});$('keyboard').append(b)});
 
-function mix(value){
-  const x=Number(value)/100;
-  audioA.volume=1-x;
-  audioB.volume=x;
-}
+// Project save/load and master-output recording
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('saveProject').onclick=()=>{const project={app:'RISMA NEX ABI TERMAKER',version:5,arrangement, bpm:Number($('bpm').value)||120,drumPattern,notePattern,createdAt:new Date().toISOString()};downloadBlob(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'risma-nex-abi-project.json')};
+$('loadProject').onclick=()=>$('projectFile').click();
+$('projectFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!Array.isArray(p.drumPattern)||p.drumPattern.length!==4||!Array.isArray(p.notePattern)||p.notePattern.length!==8)throw Error('Format proyek tidak cocok');p.drumPattern.forEach((r,i)=>{if(!Array.isArray(r)||r.length!==16)throw Error('Pola drum rusak');drumPattern[i]=r.map(Boolean)});p.notePattern.forEach((r,i)=>{if(!Array.isArray(r)||r.length!==16)throw Error('Pola melodi rusak');notePattern[i]=r.map(Boolean)});$('bpm').value=Math.max(60,Math.min(180,Number(p.bpm)||120));if(Array.isArray(p.arrangement)&&p.arrangement.length===4)p.arrangement.forEach((r,i)=>{if(Array.isArray(r)&&r.length===8)arrangement[i]=r.map(Boolean)});buildGrid();buildArrangement();$('recordState').textContent='Proyek berhasil dibuka'}catch(err){$('recordState').textContent='Gagal: '+err.message}e.target.value=''};
+$('clearPattern').onclick=()=>{drumPattern.forEach(r=>r.fill(false));notePattern.forEach(r=>r.fill(false));buildGrid();$('recordState').textContent='Pola dibersihkan'};
+$('recordStart').onclick=async()=>{setup();if(ctx.state==='suspended')await ctx.resume();if(!window.MediaRecorder||!recordDest){$('recordState').textContent='Perekaman tidak didukung browser ini';return}recordChunks=[];let mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'audio/webm';recorder=new MediaRecorder(recordDest.stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{downloadBlob(new Blob(recordChunks,{type:mime}),'risma-nex-abi-recording.webm');$('recordState').textContent='Rekaman tersimpan';$('recordStart').disabled=false;$('recordStop').disabled=true};recorder.start();$('recordState').textContent='Sedang merekam output master';$('recordStart').disabled=true;$('recordStop').disabled=false};
+$('recordStop').onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
 
-SONGS.forEach((song,index)=>{
-  const item=document.createElement("div");
-  item.className="song";
-
-  const name=document.createElement("strong");
-  name.textContent=(index+1)+". "+song.name;
-
-  const buttons=document.createElement("div");
-
-  const buttonA=document.createElement("button");
-  buttonA.textContent="DECK A";
-  buttonA.onclick=()=>loadA(song);
-
-  const buttonB=document.createElement("button");
-  buttonB.textContent="DECK B";
-  buttonB.onclick=()=>loadB(song);
-
-  buttons.appendChild(buttonA);
-  buttons.appendChild(buttonB);
-  item.appendChild(name);
-  item.appendChild(buttons);
-  library.appendChild(item);
-});
-</script>
-</body>
-</html>
+</script></body></html>
